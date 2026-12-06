@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Gizella Al Zahra</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg: #f3f8ff;
+      --card: #ffffff;
+      --text: #26364a;
+      --muted: #718096;
+      --primary: #6c9ed9;
+      --secondary: #dcecff;
+      --border: #e1ebf7;
+      --shadow: 0 8px 25px rgba(75, 120, 170, .10);
+    }
+
+    body.dark {
+      --bg: #142235;
+      --card: #20334b;
+      --text: #f1f6ff;
+      --muted: #bdcce0;
+      --primary: #8bb9f0;
+      --secondary: #304967;
+      --border: #3b526e;
+      --shadow: 0 8px 25px rgba(0, 0, 0, .18);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--text); transition: .3s; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    header { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: var(--card); box-shadow: var(--shadow); }
+    nav { max-width: 1150px; margin: auto; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 22px; font-weight: 800; color: var(--primary); }
+    .nav-links { display: flex; align-items: center; gap: 25px; list-style: none; }
+    .nav-links a { font-size: 14px; font-weight: 500; transition: .3s; }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-buttons { display: flex; gap: 9px; align-items: center; }
+    .nav-buttons button, .menu-btn { border: none; background: var(--secondary); color: var(--text); border-radius: 10px; padding: 9px 12px; font-size: 14px; }
+    .menu-btn { display: none; font-size: 18px; }
+    section { padding: 100px 8% 65px; scroll-margin-top: 55px; }
+    .container { max-width: 1100px; margin: auto; }
+    .section-title { text-align: center; margin-bottom: 40px; }
+    .section-title h2 { font-size: 30px; color: var(--primary); margin-bottom: 8px; }
+    .section-title p { color: var(--muted); font-size: 14px; }
+    .home { min-height: 100vh; display: flex; align-items: center; padding-top: 120px; }
+    .home-content { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 50px; }
+    .home-text small { color: var(--primary); font-weight: 600; }
+    .home-text h1 { font-size: clamp(35px, 5vw, 55px); line-height: 1.2; margin: 15px 0; }
+    .home-text h1 span { color: var(--primary); }
+    .home-text p { color: var(--muted); line-height: 1.9; font-size: 14px; max-width: 550px; }
+    .main-btn { display: inline-block; background: var(--primary); color: white; padding: 12px 25px; border-radius: 12px; margin-top: 25px; font-size: 14px; transition: .3s; border: none; }
+    .main-btn:hover { transform: translateY(-4px); opacity: .9; }
+    .home-image { display: flex; justify-content: center; }
+    .home-image img { width: 290px; height: 350px; object-fit: cover; border-radius: 45% 45% 25px 25px; border: 8px solid var(--card); box-shadow: var(--shadow); background: var(--secondary); }
+    .about-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .info-card { background: var(--card); padding: 25px; border-radius: 18px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+    .info-card h3 { color: var(--primary); margin-bottom: 18px; font-size: 19px; }
+    .info-item { display: flex; justify-content: space-between; gap: 15px; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .info-item:last-child { border: none; }
+    .info-item span:first-child { color: var(--muted); }
+    .info-item span:last-child { font-weight: 600; text-align: right; }
+    .education-item { padding: 13px 0; border-bottom: 1px solid var(--border); }
+    .education-item:last-child { border: none; }
+    .education-item h4 { font-size: 14px; }
+    .education-item p { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .skill-card { background: var(--card); padding: 22px; border-radius: 16px; box-shadow: var(--shadow); }
+    .skill-top { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px; font-weight: 600; }
+    .skill-top span:last-child { color: var(--primary); }
+    .progress { width: 100%; height: 10px; background: var(--secondary); border-radius: 20px; overflow: hidden; }
+    .progress span { display: block; height: 100%; background: var(--primary); border-radius: 20px; }
+    .certificate-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; }
+    .certificate-card { background: var(--card); padding: 15px; border-radius: 18px; box-shadow: var(--shadow); text-align: center; }
+    .certificate-card img { width: 100%; height: 230px; object-fit: contain; border-radius: 10px; background: var(--secondary); }
+    .certificate-card h3 { margin-top: 12px; font-size: 15px; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .project-card { background: var(--card); border-radius: 18px; padding: 25px 20px; box-shadow: var(--shadow); border: 1px solid var(--border); text-align: center; transition: .3s; }
+    .project-card:hover { transform: translateY(-7px); }
+    .project-icon { width: 65px; height: 65px; display: grid; place-items: center; margin: 0 auto 18px; border-radius: 18px; background: var(--secondary); color: var(--primary); font-size: 27px; }
+    .project-card h3 { font-size: 17px; margin-bottom: 10px; }
+    .project-card p { font-size: 12px; line-height: 1.8; color: var(--muted); min-height: 65px; }
+    .demo-btn { margin-top: 17px; border: none; background: var(--primary); color: white; padding: 10px 22px; border-radius: 10px; font-size: 13px; }
+    .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; max-width: 750px; margin: auto; }
+    .contact-card { display: flex; align-items: center; gap: 17px; padding: 25px; background: var(--card); border-radius: 17px; box-shadow: var(--shadow); border: 1px solid var(--border); transition: .3s; }
+    .contact-card:hover { transform: translateY(-5px); }
+    .contact-icon { width: 50px; height: 50px; display: grid; place-items: center; border-radius: 14px; background: var(--secondary); color: var(--primary); font-size: 22px; }
+    .contact-card h3 { font-size: 15px; margin-bottom: 4px; }
+    .contact-card p { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+    footer { text-align: center; padding: 22px; background: var(--card); color: var(--muted); font-size: 12px; }
+    .modal { display: none; position: fixed; inset: 0; z-index: 2000; background: rgba(0, 0, 0, .65); justify-content: center; align-items: center; padding: 15px; }
+    .modal.show { display: flex; }
+    .modal-content { background: var(--card); color: var(--text); padding: 25px; border-radius: 18px; width: 100%; max-width: 450px; max-height: 85vh; overflow-y: auto; position: relative; }
+    .close-modal { position: absolute; right: 17px; top: 12px; background: none; border: none; color: var(--text); font-size: 23px; }
+    .modal-content h3 { margin-bottom: 18px; color: var(--primary); }
+    .demo-area input, .demo-area select { width: 100%; padding: 11px; margin: 7px 0; border: 1px solid var(--border); border-radius: 9px; background: var(--bg); color: var(--text); font-family: inherit; }
+    .demo-area button { border: none; background: var(--primary); color: white; padding: 10px 15px; border-radius: 8px; margin: 5px 3px 5px 0; }
+    .demo-result { margin-top: 12px; padding: 12px; background: var(--secondary); border-radius: 9px; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+    .calculator-display { width: 100%; padding: 15px; text-align: right; font-size: 23px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); margin-bottom: 12px; color: var(--text); }
+    .calculator-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .calculator-buttons button { padding: 15px 5px; font-size: 16px; margin: 0; }
+
+    @media(max-width: 850px) {
+      .home-content { grid-template-columns: 1fr; text-align: center; }
+      .home-text p { margin: auto; }
+      .home-image { grid-row: 1; }
+      .home-image img { width: 230px; height: 280px; }
+      .project-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media(max-width: 650px) {
+      nav { padding: 13px 18px; }
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 65px; left: 0; width: 100%; background: var(--card); flex-direction: column; padding: 22px; gap: 20px; box-shadow: var(--shadow); }
+      .nav-links.active { display: flex; }
+      .nav-buttons { gap: 5px; }
+      .nav-buttons button { padding: 8px; }
+      section { padding: 85px 6% 50px; }
+      .section-title h2 { font-size: 25px; }
+      .about-grid, .skills-grid, .certificate-grid, .contact-grid { grid-template-columns: 1fr; }
+      .project-grid { grid-template-columns: 1fr; }
+      .home-text h1 { font-size: 37px; }
+      .info-item { font-size: 12px; }
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <nav>
+    <a href="#home" class="logo">Gizella.</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" data-id="Beranda" data-en="Home">Beranda</a></li>
+      <li><a href="#about" data-id="Biodata" data-en="About">Biodata</a></li>
+      <li><a href="#skills" data-id="Keahlian" data-en="Skills">Keahlian</a></li>
+      <li><a href="#certificates" data-id="Sertifikat" data-en="Certificates">Sertifikat</a></li>
+      <li><a href="#projects" data-id="Proyek" data-en="Projects">Proyek</a></li>
+      <li><a href="#contact" data-id="Kontak" data-en="Contact">Kontak</a></li>
+    </ul>
+    <div class="nav-buttons">
+      <button onclick="changeLanguage()" id="languageBtn">EN</button>
+      <button onclick="toggleTheme()" aria-label="Ganti tema"><i class="fas fa-moon" id="themeIcon"></i></button>
+      <button class="menu-btn" onclick="toggleMenu()" aria-label="Buka menu"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+</header>
+
+<section class="home" id="home">
+  <div class="container home-content">
+    <div class="home-text">
+      <small data-id="HALO, SELAMAT DATANG!" data-en="HELLO, WELCOME!">HALO, SELAMAT DATANG!</small>
+      <h1><span data-id="Saya" data-en="I'm">Saya</span> <span>Gizella</span><br><span data-id="Al Zahra" data-en="Al Zahra">Al Zahra</span></h1>
+      <p data-id="Selamat datang di website portofolio saya. Saya adalah seorang pelajar yang senang mempelajari hal baru, terutama dalam bidang pemrograman dan desain website. Melalui portofolio ini, saya ingin menampilkan biodata, keahlian, sertifikat, dan beberapa proyek yang telah saya buat."
+         data-en="Welcome to my portfolio website. I am a student who enjoys learning new things, especially programming and website design. Through this portfolio, I want to showcase my biography, skills, certificates, and some projects I have created.">Selamat datang di website portofolio saya. Saya adalah seorang pelajar yang senang mempelajari hal baru, terutama dalam bidang pemrograman dan desain website. Melalui portofolio ini, saya ingin menampilkan biodata, keahlian, sertifikat, dan beberapa proyek yang telah saya buat.</p>
+      <a href="#about" class="main-btn" data-id="Kenali Saya" data-en="Know Me">Kenali Saya</a>
+    </div>
+    <div class="home-image">
+      <img src="https://uploads.onecompiler.io/45agyrnwp/1796230492592/WhatsApp%20Image%202026-12-02%20at%2023.43.46.jpeg" alt="Foto Gizella Al Zahra">
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-title">
+      <h2 data-id="Biodata Saya" data-en="About Me">Biodata Saya</h2>
+      <p data-id="Informasi singkat tentang diri saya" data-en="A little information about me">Informasi singkat tentang diri saya</p>
+    </div>
+    <div class="about-grid">
+      <div class="info-card">
+        <h3><i class="fas fa-user"></i> <span data-id="Data Diri" data-en="Personal Information">Data Diri</span></h3>
+        <div class="info-item"><span data-id="Nama Lengkap" data-en="Full Name">Nama Lengkap</span><span>Gizella Al Zahra</span></div>
+        <div class="info-item"><span data-id="Kelas" data-en="Class">Kelas</span><span>X RPL 3</span></div>
+        <div class="info-item"><span data-id="Nomor Absen" data-en="Attendance Number">Nomor Absen</span><span>24</span></div>
+        <div class="info-item"><span data-id="Sekolah" data-en="School">Sekolah</span><span>SMK Krian 1 Sidoarjo</span></div>
+      </div>
+      <div class="info-card">
+        <h3><i class="fas fa-graduation-cap"></i> <span data-id="Pendidikan" data-en="Education">Pendidikan</span></h3>
+        <div class="education-item"><h4>MI Miftahul Huda</h4><p data-id="Sekolah Dasar" data-en="Elementary School">Sekolah Dasar</p></div>
+        <div class="education-item"><h4>SMP Raden Rahmat</h4><p data-id="Sekolah Menengah Pertama" data-en="Junior High School">Sekolah Menengah Pertama</p></div>
+        <div class="education-item"><h4>SMK Krian 1 Sidoarjo</h4><p data-id="Sekolah Menengah Kejuruan" data-en="Vocational High School">Sekolah Menengah Kejuruan</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="section-title">
+      <h2>My Skills</h2>
+      <p data-id="Kemampuan yang sedang saya pelajari dan kembangkan" data-en="Skills that I am learning and developing">Kemampuan yang sedang saya pelajari dan kembangkan</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card"><div class="skill-top"><span>HTML</span><span>80%</span></div><div class="progress"><span style="width:80%"></span></div></div>
+      <div class="skill-card"><div class="skill-top"><span>CSS</span><span>75%</span></div><div class="progress"><span style="width:75%"></span></div></div>
+      <div class="skill-card"><div class="skill-top"><span>JavaScript</span><span>65%</span></div><div class="progress"><span style="width:65%"></span></div></div>
+      <div class="skill-card"><div class="skill-top"><span>UI/UX Design</span><span>70%</span></div><div class="progress"><span style="width:70%"></span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="certificates">
+  <div class="container">
+    <div class="section-title">
+      <h2 data-id="Sertifikat Saya" data-en="My Certificates">Sertifikat Saya</h2>
+      <p data-id="Beberapa sertifikat yang saya miliki" data-en="Some certificates I have received">Beberapa sertifikat yang saya miliki</p>
+    </div>
+    <div class="certificate-grid">
+      <div class="certificate-card"><img src="https://uploads.onecompiler.io/45agyrnwp/1796229504724/WhatsApp%20Image%202026-12-02%20at%2023.16.25.jpeg" alt="Sertifikat pertama"><h3 data-id="Sertifikat 1" data-en="Certificate 1">Sertifikat 1</h3></div>
+      <div class="certificate-card"><img src="https://uploads.onecompiler.io/45agyrnwp/1796231872233/WhatsApp%20Image%202026-12-03%20at%2000.14.09.jpeg" alt="Sertifikat kedua"><h3 data-id="Sertifikat 2" data-en="Certificate 2">Sertifikat 2</h3></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="section-title">
+      <h2 data-id="Proyek Saya" data-en="My Projects">Proyek Saya</h2>
+      <p data-id="Beberapa proyek sederhana yang telah saya buat" data-en="Some simple projects I have created">Beberapa proyek sederhana yang telah saya buat</p>
+    </div>
+    <div class="project-grid">
+      <div class="project-card"><div class="project-icon"><i class="fas fa-calculator"></i></div><h3 data-id="Kalkulator Sederhana" data-en="Simple Calculator">Kalkulator Sederhana</h3><p data-id="Program kalkulator sederhana untuk melakukan operasi penjumlahan, pengurangan, perkalian, dan pembagian." data-en="A simple calculator program for addition, subtraction, multiplication, and division.">Program kalkulator sederhana untuk melakukan operasi penjumlahan, pengurangan, perkalian, dan pembagian.</p><button class="demo-btn" onclick="openDemo('calculator')" data-id="Lihat Demo" data-en="View Demo">Lihat Demo</button></div>
+      <div class="project-card"><div class="project-icon"><i class="fas fa-store"></i></div><h3>Vending Machine</h3><p data-id="Simulasi mesin penjual otomatis untuk memilih produk dan melakukan pembayaran sederhana." data-en="A vending machine simulation for selecting products and making simple payments.">Simulasi mesin penjual otomatis untuk memilih produk dan melakukan pembayaran sederhana.</p><button class="demo-btn" onclick="openDemo('vending')" data-id="Lihat Demo" data-en="View Demo">Lihat Demo</button></div>
+      <div class="project-card"><div class="project-icon"><i class="fas fa-book"></i></div><h3 data-id="Perpustakaan Mini" data-en="Mini Library">Perpustakaan Mini</h3><p data-id="Website perpustakaan sederhana untuk melihat dan mencari daftar buku." data-en="A simple library website to view and search a book list.">Website perpustakaan sederhana untuk melihat dan mencari daftar buku.</p><button class="demo-btn" onclick="openDemo('library')" data-id="Lihat Demo" data-en="View Demo">Lihat Demo</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-title">
+      <h2 data-id="Hubungi Saya" data-en="Contact Me">Hubungi Saya</h2>
+      <p data-id="Kamu bisa menghubungi saya melalui" data-en="You can contact me through">Kamu bisa menghubungi saya melalui</p>
+    </div>
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:gizellaalzahra8@gmail.com"><div class="contact-icon"><i class="fas fa-envelope"></i></div><div><h3>Gmail</h3><p>gizellaalzahra8@gmail.com</p></div></a>
+      <a class="contact-card" href="https://www.instagram.com/gizella_4l/" target="_blank" rel="noopener noreferrer"><div class="contact-icon"><i class="fab fa-instagram"></i></div><div><h3>Instagram</h3><p>@gizella_4l</p></div></a>
+    </div>
+  </div>
+</section>
+
+<footer><p>© 2026 Gizella Al Zahra. All Rights Reserved.</p></footer>
+
+<div class="modal" id="demoModal" onclick="closeOutside(event)">
+  <div class="modal-content">
+    <button class="close-modal" onclick="closeDemo()" aria-label="Tutup">&times;</button>
+    <h3 id="demoTitle">Demo Project</h3>
+    <div class="demo-area" id="demoArea"></div>
+  </div>
+</div>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+  }
+
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => document.getElementById("navLinks").classList.remove("active"));
+  });
+
+  function toggleTheme() {
+    document.body.classList.toggle("dark");
+    const icon = document.getElementById("themeIcon");
+    icon.className = document.body.classList.contains("dark") ? "fas fa-sun" : "fas fa-moon";
+  }
+
+  let currentLanguage = "id";
+  function changeLanguage() {
+    currentLanguage = currentLanguage === "id" ? "en" : "id";
+    document.querySelectorAll("[data-id]").forEach(element => {
+      element.textContent = element.getAttribute("data-" + currentLanguage);
+    });
+    document.getElementById("languageBtn").textContent = currentLanguage === "id" ? "EN" : "ID";
+    document.documentElement.lang = currentLanguage;
+  }
+
+  function openDemo(type) {
+    const modal = document.getElementById("demoModal");
+    const title = document.getElementById("demoTitle");
+    const area = document.getElementById("demoArea");
+    modal.classList.add("show");
+
+    if (type === "calculator") {
+      title.textContent = "Kalkulator Sederhana";
+      area.innerHTML = `
+        <input class="calculator-display" id="calcDisplay" value="0" readonly>
+        <div class="calculator-buttons">
+          <button onclick="clearCalc()">C</button><button onclick="deleteCalc()">DEL</button><button onclick="appendCalc('/')">÷</button><button onclick="appendCalc('*')">×</button>
+          <button onclick="appendCalc('7')">7</button><button onclick="appendCalc('8')">8</button><button onclick="appendCalc('9')">9</button><button onclick="appendCalc('-')">−</button>
+          <button onclick="appendCalc('4')">4</button><button onclick="appendCalc('5')">5</button><button onclick="appendCalc('6')">6</button><button onclick="appendCalc('+')">+</button>
+          <button onclick="appendCalc('1')">1</button><button onclick="appendCalc('2')">2</button><button onclick="appendCalc('3')">3</button><button onclick="calculateResult()" style="grid-row:span 2">=</button>
+          <button onclick="appendCalc('0')" style="grid-column:span 2">0</button><button onclick="appendCalc('.')">.</button>
+        </div>`;
+    }
+
+    if (type === "vending") {
+      title.textContent = "Vending Machine";
+      area.innerHTML = `
+        <p>Pilih minuman yang ingin dibeli:</p>
+        <select id="drink">
+          <option value="5000">Air Mineral - Rp5.000</option>
+          <option value="7000">Teh - Rp7.000</option>
+          <option value="10000">Jus - Rp10.000</option>
+          <option value="12000">Susu - Rp12.000</option>
+        </select>
+        <input type="number" id="money" placeholder="Masukkan uang kamu (Rp)">
+        <button onclick="buyDrink()">Beli Sekarang</button>
+        <div class="demo-result" id="vendingResult">Silakan pilih minuman.</div>`;
+    }
+
+    if (type === "library") {
+      title.textContent = "Perpustakaan Mini";
+      area.innerHTML = `
+        <input type="text" id="searchBook" placeholder="Cari judul buku..." oninput="searchBooks()">
+        <div class="demo-result" id="bookList">
+          <p>📘 Laskar Pelangi</p><p>📗 Bumi</p><p>📕 Negeri 5 Menara</p><p>📙 Harry Potter</p><p>📓 Sang Pemimpi</p>
+        </div>`;
+    }
+  }
+
+  function closeDemo() { document.getElementById("demoModal").classList.remove("show"); }
+  function closeOutside(event) { if (event.target.id === "demoModal") closeDemo(); }
+
+  function appendCalc(value) {
+    const display = document.getElementById("calcDisplay");
+    if (display.value === "0" && "0123456789.".includes(value)) display.value = value;
+    else display.value += value;
+  }
+  function clearCalc() { document.getElementById("calcDisplay").value = "0"; }
+  function deleteCalc() {
+    const display = document.getElementById("calcDisplay");
+    display.value = display.value.slice(0, -1) || "0";
+  }
+  function calculateResult() {
+    const display = document.getElementById("calcDisplay");
+    const expression = display.value;
+    if (!/^[0-9+\\-*/.() ]+$/.test(expression)) { display.value = "Error"; return; }
+    try {
+      const result = Function('"use strict"; return (' + expression + ')')();
+      display.value = Number.isFinite(result) ? String(result) : "Error";
+    } catch { display.value = "Error"; }
+  }
+
+  function buyDrink() {
+    const price = Number(document.getElementById("drink").value);
+    const money = Number(document.getElementById("money").value);
+    const result = document.getElementById("vendingResult");
+    if (!Number.isFinite(money) || money <= 0) result.textContent = "Masukkan jumlah uang yang benar.";
+    else if (money < price) result.textContent = "Uang kamu belum cukup. Silakan masukkan uang lagi.";
+    else result.textContent = "Pembelian berhasil! Kembalian kamu: Rp" + (money - price).toLocaleString("id-ID");
+  }
+
+  function searchBooks() {
+    const keyword = document.getElementById("searchBook").value.toLowerCase();
+    const books = ["📘 Laskar Pelangi", "📗 Bumi", "📕 Negeri 5 Menara", "📙 Harry Potter", "📓 Sang Pemimpi"];
+    const filtered = books.filter(book => book.toLowerCase().includes(keyword));
+    document.getElementById("bookList").innerHTML = filtered.length
+      ? filtered.map(book => "<p>" + book + "</p>").join("")
+      : "<p>Buku tidak ditemukan.</p>";
+  }
+</script>
+</body>
+</html>
